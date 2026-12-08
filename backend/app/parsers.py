@@ -114,7 +114,17 @@ def _html_text(text: str) -> str:
     return re.sub(r"\n\s*\n+", "\n\n", "".join(parser.parts)).strip()
 
 
+# Ligatures typographiques fréquentes dans les PDF (« ﬂexible », « Najaﬁ ») : sans cela, la recherche ne
+# trouverait pas « flexible ». On ne touche qu'à elles (NFKC changerait aussi les exposants, symboles…).
+_LIGATURES = str.maketrans({"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl",
+                            "\ufb05": "st", "\ufb06": "st"})
+
+
 def extract_text(filename: str, data: bytes) -> str:
+    return _extract(filename, data).translate(_LIGATURES)
+
+
+def _extract(filename: str, data: bytes) -> str:
     name = filename.lower()
     if name.endswith(".pdf"):
         reader = PdfReader(io.BytesIO(data))

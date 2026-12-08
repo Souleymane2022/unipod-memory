@@ -57,10 +57,13 @@ def image_prompt(text: str) -> str | None:
     return prompt[:MAX_PROMPT_CHARS]
 
 
-# Le générateur ne connaît pas « UniPod » : sans contexte, il invente une créature. On le décrit.
-UNIPOD_CONTEXT = ("the UNDP UniPod, a modern university innovation hub and fablab in Africa, with 3D printers, "
-                  "laser cutters, electronics workbenches and young African students building prototypes")
-_UNIPOD_RE = re.compile(r"\b(?:(?:l['’ ]?\s*)|(?:the\s+))?uni[\s-]?pods?\b", re.IGNORECASE)
+# Le générateur ne connaît pas « 100ML » : sans contexte, il invente n'importe quoi. On le décrit.
+# (sans noms de marque : le générateur les écrirait mal ou inventerait des logos)
+PROGRAM_CONTEXT = ("learners of a free global online program in entrepreneurship, business and leadership: diverse "
+                   "young African entrepreneurs and professionals studying on laptops and phones, in a community "
+                   "learning space or a small business")
+_PROGRAM_RE = re.compile(r"\b(?:(?:les|des|du|le|la|the)\s+)?(?:100\s?ml|100\s?m|100\s+million(?:s)?\s+(?:de\s+)?learners)"
+                         r"(?:\s+(?:learners|apprenants|program(?:me)?))?\b", re.IGNORECASE)
 REALISM = "photorealistic photograph, natural lighting, high detail, realistic proportions"
 _STYLE_RE = re.compile(r"\b(dessin|cartoon|anime|manga|aquarelle|watercolou?r|illustration|logo|affiche|poster|"
                        r"3d render|pixel|croquis|sketch|peinture|painting|style)\b", re.IGNORECASE)
@@ -68,8 +71,9 @@ REWRITE_SYSTEM = (
     "You write prompts for an image generator. Rewrite the user's request as ONE English prompt of at most 70 "
     "words: a concrete visual description of the scene (subject, setting, people, lighting, camera framing). "
     "Unless the user asks for another style (drawing, logo, poster, cartoon…), make it a realistic photograph. "
-    f"Context: 'UniPod' (also written lunipod, l'unipod, UniPods) means {UNIPOD_CONTEXT}; the community is "
-    "mainly in Chad, Senegal and Rwanda. Output only the prompt.")
+    "Context: '100ML' / '100 Million Learners' is the Najafi 100 Million Learners Global Initiative of Thunderbird "
+    f"School of Global Management (Arizona State University); picture it as {PROGRAM_CONTEXT}. The community using this assistant is "
+    "mainly in Chad, Senegal and Rwanda. Never draw logos or written brand names. Output only the prompt.")
 
 
 def enhance_prompt(prompt: str, llm) -> str:
@@ -81,7 +85,7 @@ def enhance_prompt(prompt: str, llm) -> str:
                 return out
         except Exception as exc:  # quota, réseau : l'enrichissement par règles suffit
             log.info("Réécriture du prompt d'image impossible : %s", exc)
-    enriched = _UNIPOD_RE.sub(UNIPOD_CONTEXT, prompt)
+    enriched = _PROGRAM_RE.sub(PROGRAM_CONTEXT, prompt)
     return enriched if _STYLE_RE.search(prompt) else f"{enriched}, {REALISM}"
 
 

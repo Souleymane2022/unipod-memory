@@ -4,25 +4,26 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 // ---- traductions (FR / EN)
 const I18N = {
   fr: {
-    tagline: "La mémoire collective du groupe : messages, réunions et documents.",
+    tagline: "L'assistant de la communauté 100 Million Learners : programme, cours, bootcamp et documents partenaires.",
     tab_ask: "Poser une question", tab_ingest: "Ajouter des documents", tab_summary: "Résumé & décisions",
-    wa_title: "UniPods Memory sur WhatsApp",
+    wa_title: "100ML Memory sur WhatsApp",
     wa_text: "Posez vos questions directement depuis WhatsApp : scannez le QR code ou appuyez sur le bouton, puis envoyez « aide ». Messages vocaux 🎤 acceptés.",
     wa_button: "Ouvrir WhatsApp",
     wa_note: "Démo : numéro de test Meta, seuls les numéros autorisés reçoivent une réponse.",
     tg_title: "Aussi sur Telegram",
     tg_text: "Ouvert à tous : scannez le QR code ou appuyez sur le bouton, puis envoyez /aide ou posez directement votre question, par écrit ou en message vocal 🎤.",
     tg_button: "Ouvrir Telegram",
-    credit: "UniPods Memory · Hackathon UniPod",
-    welcome: "Bonjour ! Posez-moi une question sur ce qui s'est dit dans le groupe, en réunion ou dans les documents. Je réponds uniquement à partir des sources indexées et je les cite. Vous pouvez écrire en français ou en anglais.",
+    credit: "100ML Memory · outil d'un partenaire de la Najafi 100 Million Learners Global Initiative (Thunderbird School of Global Management, Arizona State University)",
+    welcome: "Bonjour ! Posez-moi une question sur le programme 100 Million Learners : parcours, cours, bootcamp, facilitation, témoignages d'apprenants, réunions et documents du groupe. Je réponds uniquement à partir des sources indexées et je les cite. Vous pouvez écrire en français ou en anglais.",
     examples: [
-      "Quelle est la date limite de dépôt des projets pour le hackathon ?",
-      "Qu'est-ce qui a été décidé pour l'imprimante 3D pendant la réunion ?",
-      "Comment réserver une machine du fablab ?",
-      "Quel est le salaire du directeur de l'UniPod ?",
-      "Génère une image d'un fablab futuriste au Tchad",
+      "Quels sont les trois parcours du programme 100 Million Learners ?",
+      "Combien de modules compte le bootcamp ?",
+      "Comment obtenir des crédits universitaires avec 100ML ?",
+      "Comment recueillir le témoignage d'un apprenant ?",
+      "Quel est le salaire du directeur du programme ?",
+      "Génère une image d'apprenants 100ML au Tchad",
     ],
-    placeholder: "Ex. : Quand a lieu la prochaine réunion ?", ask_btn: "Demander",
+    placeholder: "Ex. : Le bootcamp est-il disponible en français ?", ask_btn: "Demander",
     mic_start: "Poser la question à voix haute", mic_stop: "Arrêter l'écoute", listening: "Je vous écoute…",
     mic_denied: "Micro refusé : autorisez l'accès au microphone dans le navigateur.",
     speak: "Écouter la réponse", stop_speak: "Arrêter la lecture",
@@ -58,25 +59,26 @@ const I18N = {
     http_error: (s) => `Erreur HTTP ${s}`,
   },
   en: {
-    tagline: "The group's collective memory: messages, meetings and documents.",
+    tagline: "The 100 Million Learners community assistant: program, courses, bootcamp and partner documents.",
     tab_ask: "Ask a question", tab_ingest: "Add documents", tab_summary: "Summary & decisions",
-    wa_title: "UniPods Memory on WhatsApp",
+    wa_title: "100ML Memory on WhatsApp",
     wa_text: "Ask your questions straight from WhatsApp: scan the QR code or tap the button, then send \"help\". Voice messages 🎤 welcome.",
     wa_button: "Open WhatsApp",
     wa_note: "Demo: Meta test number, only authorised numbers receive a reply.",
     tg_title: "Also on Telegram",
     tg_text: "Open to everyone: scan the QR code or tap the button, then send /help or simply ask your question, typed or as a voice message 🎤.",
     tg_button: "Open Telegram",
-    credit: "UniPods Memory · UniPod Hackathon",
-    welcome: "Hello! Ask me anything about what was said in the group, in meetings or in documents. I only answer from the indexed sources and I cite them. You can write in English or French.",
+    credit: "100ML Memory · a partner tool for the Najafi 100 Million Learners Global Initiative (Thunderbird School of Global Management, Arizona State University)",
+    welcome: "Hello! Ask me about the 100 Million Learners program: pathways, courses, bootcamp, facilitation, learner stories, meetings and group documents. I only answer from the indexed sources and I cite them. You can write in English or French.",
     examples: [
-      "What is the deadline to submit hackathon projects?",
-      "What was decided about the 3D printer during the meeting?",
-      "How do I book a fablab machine?",
-      "What is the director's salary?",
-      "Generate an image of a futuristic fablab in Chad",
+      "What are the three pathways of the 100 Million Learners program?",
+      "How many modules does the bootcamp have?",
+      "How can learners earn academic credit with 100ML?",
+      "How do I collect a learner success story?",
+      "What is the program director's salary?",
+      "Generate an image of 100ML learners in Chad",
     ],
-    placeholder: "E.g.: When is the next meeting?", ask_btn: "Ask",
+    placeholder: "E.g.: Is the bootcamp available in French?", ask_btn: "Ask",
     mic_start: "Ask your question out loud", mic_stop: "Stop listening", listening: "Listening…",
     mic_denied: "Microphone blocked: allow microphone access in your browser.",
     speak: "Listen to the answer", stop_speak: "Stop reading",
@@ -252,7 +254,7 @@ function renderAnswer(r) {
   const speakBtn = voice.canSpeak && r.answer
     ? `<button class="speak-btn" type="button" title="${esc(t("speak"))}" aria-label="${esc(t("speak"))}">🔊</button>` : "";
   const image = r.image && r.image.startsWith("data:image/")
-    ? `<a class="gen-image" href="${r.image}" download="unipods-image"><img src="${r.image}" alt="${esc(r.answer)}" /></a>` : "";
+    ? `<a class="gen-image" href="${r.image}" download="100ml-memory-image"><img src="${r.image}" alt="${esc(r.answer)}" /></a>` : "";
   return `${speakBtn}${esc(r.answer).replace(/\n/g, "<br>")}${image}${sources ? `<div class="sources">${sources}</div>` : ""}
     ${r.warning ? `<div class="mode err">${esc(r.warning)}</div>` : ""}<div class="mode">${mode}</div>`;
 }

@@ -14,7 +14,7 @@ MAX_CHARS = 4000  # WhatsApp et Telegram limitent un message à 4 096 caractère
 
 HELP = {
     "fr": (
-        "Je suis *UniPods Memory* 🧠, la mémoire du groupe.\n"
+        "Je suis *100ML Memory* 🧠, l'assistant de la communauté 100 Million Learners.\n"
         "Posez-moi une question sur les messages, les réunions ou les documents : je réponds en citant mes sources.\n\n"
         "Exemples :\n"
         "• Quand a lieu la prochaine réunion ?\n"
@@ -28,7 +28,7 @@ HELP = {
         "You can also write in English."
     ),
     "en": (
-        "I'm *UniPods Memory* 🧠, the group's memory.\n"
+        "I'm *100ML Memory* 🧠, the 100 Million Learners community assistant.\n"
         "Ask me about the group's messages, meetings or documents: I answer with sources.\n\n"
         "Examples:\n"
         "• When is the next meeting?\n"

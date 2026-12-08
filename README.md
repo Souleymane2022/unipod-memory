@@ -1,7 +1,10 @@
-# UniPods Memory — chatbot de mémoire collective
+# 100ML Memory — l'assistant de la communauté 100 Million Learners
+
+**100ML Memory** est l'assistant des partenaires, facilitateurs et apprenants de la
+**Najafi 100 Million Learners Global Initiative** (Thunderbird School of Global Management, Arizona State University).
 
 Dans un grand groupe (400+ membres), on rate des messages, on repose des questions déjà répondues,
-on manque des réunions. **UniPods Memory** indexe les **messages du groupe**, les **transcriptions de réunions**
+on manque des réunions. **100ML Memory** indexe les **messages du groupe**, les **transcriptions de réunions**
 et les **documents**, puis répond directement aux questions **en citant la source exacte**
 (fichier, auteur, date, horodatage, extrait). Si l'information n'existe pas, il le dit — **sans inventer**.
 
@@ -20,6 +23,32 @@ le refus honnête. Sur WhatsApp et Telegram : `aide` / `/aide`, `documents`, `r�
 État du service : <https://unipod-memory-iota.vercel.app/api/health> (version déployée, LLM, base, derniers messages reçus).
 
 ![Démo questions/réponses](docs/demo_questions.png)
+
+## Programme 100 Million Learners
+
+**Charte graphique** (« 100 Million Learners Brand Guide 2026 », kit partenaires) appliquée au site et aux bots :
+
+- logos dans l'ordre imposé — **Thunderbird/ASU** puis **100 Million Learners** — à poids visuel égal, sur fond blanc ;
+- police **Public Sans** ; couleurs Thunderbird Blue `#002e5f`, Thunderbird Gold `#ffc627`, Twilight blue `#0082c0` ;
+- photo de profil WhatsApp et icône du site tirées du logo 100 Million Learners ; nom du bot Telegram « 100ML Memory ».
+
+> La charte précise que les demandes de co-branding sont examinées au cas par cas par le représentant
+> partenariat du programme : faites-lui valider l'usage des logos avant une diffusion large.
+
+**Documents du programme à indexer** (onglet « Ajouter des documents » du site, 4 Mo maximum par fichier) :
+brochure 100ML (FR), fiche du Bootcamp (FR), syllabus du Bootcamp, guides de facilitation (Bootcamp ; Stratégies et
+accompagnement), guide « How to Collect Learner Success Stories », kit marketing partenaires et Brand Guide
+(ces deux PDF dépassent 4 Mo : les indexer en version texte). Les documents ne sont pas versionnés dans ce dépôt public.
+
+Questions testées sur ces documents (mode extractif, sans LLM — avec Gemini les réponses sont rédigées) :
+
+| Question | Réponse trouvée | Source citée |
+|---|---|---|
+| Quels sont les trois parcours du programme 100 Million Learners ? | fondamental, intermédiaire, avancé | brochure 100ML (FR) |
+| Combien de modules compte le bootcamp ? | 9 modules | fiche Bootcamp (FR) |
+| Comment obtenir des crédits universitaires avec 100ML ? | cours intermédiaires / avancés, crédits à faible coût | brochure 100ML, Brand Guide |
+| Comment recueillir le témoignage d'un apprenant ? (question FR, source EN) | qui recueille, comment | How to Collect Learner Success Stories |
+| Quel est le salaire du directeur du programme ? | « information non disponible » | — |
 
 ## Fonctionnalités
 
@@ -282,7 +311,7 @@ Sorties réelles de `POST /api/ask` sur le jeu de démo (aussi vérifiées par `
 > **Source [1]** : `guide_fablab_unipod.md` · Document · Équipe de coordination UniPod · 2026-09-01 · passage 1/1
 
 **4. Information absente → pas d'hallucination**
-> **Q :** Quel est le salaire du directeur de l'UniPod ?
+> **Q :** Quel est le salaire du directeur de l'UniPod ? *(jeu de démo fictif `data/samples`)*
 >
 > **R :** Je n'ai pas trouvé cette information dans la mémoire du groupe (messages, transcriptions de réunions et documents indexés). Elle n'est donc pas disponible pour le moment : vous pouvez poser la question dans le groupe ou ajouter le document concerné. — `found: false`, aucune source.
 

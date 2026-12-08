@@ -53,8 +53,9 @@ def raw_prompt(monkeypatch):
 def test_prompt_enhanced_without_llm():
     from types import SimpleNamespace
     llm = SimpleNamespace(enabled=False)
-    p = images.enhance_prompt("lunipod", llm)
-    assert "innovation hub" in p and "UNDP" in p and "photorealistic" in p and "lunipod" not in p.lower()
+    p = images.enhance_prompt("des apprenants 100ML au Tchad", llm)
+    assert "entrepreneurship" in p and "photorealistic" in p and "100ml" not in p.lower() and "au Tchad" in p
+    assert "Thunderbird" not in p  # pas de nom de marque : le générateur l'écrirait mal
     assert "photorealistic" not in images.enhance_prompt("une affiche pour l'UniPod", llm)  # style demandé
 
 
@@ -64,16 +65,16 @@ def test_prompt_rewritten_by_llm(monkeypatch):
 
     def complete(system, user, max_tokens=0):
         seen.update(system=system, user=user)
-        return "A realistic photo of the UNDP UniPod innovation hub in N'Djamena, students around a 3D printer"
+        return "A realistic photo of young entrepreneurs in N'Djamena following an online business course on laptops"
 
     llm = SimpleNamespace(enabled=True, complete=complete)
-    assert images.enhance_prompt("lunipod", llm).startswith("A realistic photo")
-    assert seen["user"] == "lunipod" and "UniPod" in seen["system"]
+    assert images.enhance_prompt("100ML", llm).startswith("A realistic photo")
+    assert seen["user"] == "100ML" and "100 Million Learners" in seen["system"] and "Thunderbird" in seen["system"]
 
     def down(*a, **k):
         raise RuntimeError("quota")
 
-    assert "innovation hub" in images.enhance_prompt("lunipod", SimpleNamespace(enabled=True, complete=down))
+    assert "entrepreneurship" in images.enhance_prompt("100ML", SimpleNamespace(enabled=True, complete=down))
 
 
 def test_gemini_image(monkeypatch, raw_prompt):

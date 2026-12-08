@@ -298,15 +298,15 @@ def whatsapp_qr(lang: str = "fr"):
                     headers={"Cache-Control": "public, max-age=3600"})
 
 
-PROFILE_ABOUT = "Mémoire collective UniPod 🧠 — posez vos questions (FR/EN)"
-PROFILE_DESCRIPTION = ("UniPods Memory répond aux questions de la communauté UniPod à partir des messages, réunions et "
-                       "documents, en citant ses sources. "
+PROFILE_ABOUT = "Assistant de la communauté 100 Million Learners 🧠 — posez vos questions (FR/EN)"
+PROFILE_DESCRIPTION = ("100ML Memory répond aux questions des partenaires et apprenants du programme Najafi 100 Million "
+                       "Learners (Thunderbird/ASU) à partir des documents, messages et réunions, en citant ses sources. "
                        "Envoyez « aide » pour commencer.")
 
 
 @router.get("/api/whatsapp/setup-profile", include_in_schema=False)
 def whatsapp_setup_profile(key: str = "", app_id: str = ""):
-    """À ouvrir une fois : met le logo UniPod en photo de profil du bot et remplit sa description.
+    """À ouvrir une fois : met le logo 100 Million Learners en photo de profil du bot et remplit sa description.
     https://<site>/api/whatsapp/setup-profile?key=<WHATSAPP_VERIFY_TOKEN>&app_id=<ID de l'app Meta>"""
     from .config import ROOT_DIR, get_settings
 
@@ -322,7 +322,7 @@ def whatsapp_setup_profile(key: str = "", app_id: str = ""):
     try:
         # 1. Téléversement « reprenable » de l'image -> identifiant (handle) utilisable par WhatsApp
         r = httpx.post(f"{graph}/{app_id}/uploads", timeout=30,
-                       params={"file_name": "unipod-logo.jpg", "file_length": len(image), "file_type": "image/jpeg",
+                       params={"file_name": "100ml-logo.jpg", "file_length": len(image), "file_type": "image/jpeg",
                                "access_token": s.whatsapp_token})
         steps["upload_session"] = r.json()
         upload_id = steps["upload_session"].get("id")
@@ -452,21 +452,22 @@ async def telegram_webhook(request: Request):
 
 
 TELEGRAM_COMMANDS = {
-    "fr": [{"command": "aide", "description": "Comment utiliser UniPods Memory"},
+    "fr": [{"command": "aide", "description": "Comment utiliser 100ML Memory"},
            {"command": "documents", "description": "Liste des sources indexées"},
            {"command": "resume", "description": "Résumé d'un document : /resume <nom>"}],
-    "en": [{"command": "help", "description": "How to use UniPods Memory"},
+    "en": [{"command": "help", "description": "How to use 100ML Memory"},
            {"command": "documents", "description": "List indexed sources"},
            {"command": "resume", "description": "Summarize a document: /resume <name>"}],
 }
 TELEGRAM_DESCRIPTION = {
-    "fr": ("🧠 UniPods Memory, la mémoire collective de la communauté UniPod. Posez vos questions sur les messages, "
+    "fr": ("🧠 100ML Memory, l'assistant de la communauté 100 Million Learners (Thunderbird/ASU). Posez vos questions sur le programme, les cours, les messages, "
            "réunions et documents du groupe : je réponds en citant mes sources, en français ou en anglais."),
-    "en": ("🧠 UniPods Memory, the UniPod community's collective memory. Ask about the group's messages, meetings "
+    "en": ("🧠 100ML Memory, the 100 Million Learners community assistant (Thunderbird/ASU). Ask about the program, courses, the group's messages, meetings "
            "and documents: I answer with sources, in English or French."),
 }
-TELEGRAM_SHORT = {"fr": "La mémoire collective de la communauté UniPod 🧠",
-                  "en": "The UniPod community's collective memory 🧠"}
+TELEGRAM_NAME = "100ML Memory"
+TELEGRAM_SHORT = {"fr": "L'assistant de la communauté 100 Million Learners 🧠",
+                  "en": "The 100 Million Learners community assistant 🧠"}
 
 
 @router.get("/api/telegram/release", include_in_schema=False)
@@ -534,7 +535,7 @@ def telegram_setup(request: Request, key: str = ""):
     result = _tg_api(s, "setWebhook", url=url, secret_token=s.telegram_webhook_secret,
                      allowed_updates=["message", "edited_message"], drop_pending_updates=True)
     # Menu des commandes et description du bot, en français (défaut) et en anglais
-    profile = {}
+    profile = {"name": _tg_api(s, "setMyName", name=TELEGRAM_NAME).get("ok")}  # nom affiché (pas le @nom)
     for lang, code in (("fr", None), ("en", "en")):
         extra = {"language_code": code} if code else {}
         profile[f"commands_{lang}"] = _tg_api(s, "setMyCommands", commands=TELEGRAM_COMMANDS[lang], **extra).get("ok")

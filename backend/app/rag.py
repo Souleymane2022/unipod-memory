@@ -20,7 +20,8 @@ NOT_FOUND = msg("not_found", "fr")  # compatibilité
 NOT_FOUND_MARKER = "INFORMATION_NON_DISPONIBLE"
 LANG_NAMES = {"fr": "français", "en": "anglais (English)"}
 
-SYSTEM_PROMPT = f"""Tu es UniPods Memory, l'assistant de mémoire collective d'une communauté UniPod.
+SYSTEM_PROMPT = f"""Tu es 100ML Memory, l'assistant de mémoire collective de la communauté de partenaires et
+d'apprenants de la Najafi 100 Million Learners Global Initiative (Thunderbird School of Global Management, ASU).
 Tu réponds en {{language}}, de façon concise, UNIQUEMENT à partir des extraits numérotés fournis
 (messages de groupe, transcriptions de réunions, documents), même s'ils sont dans une autre langue.
 Règles strictes :
@@ -46,7 +47,7 @@ DOC_INTENT_RE = re.compile(
 RECENT_RE = re.compile(
     r"(viens d|vient d|venez d|dernier|derni[èe]re|r[ée]cemment|just (uploaded|added|indexed)|latest|last|recent)",
     re.IGNORECASE)
-GENERIC_NAME_WORDS = {"unipod", "unipods", "document", "doc", "fichier", "file", "pdf", "txt", "info", "pack",
+GENERIC_NAME_WORDS = {"unipod", "unipods", "100ml", "100m", "million", "learners", "najafi", "document", "doc", "fichier", "file", "pdf", "txt", "info", "pack",
                       "programme", "program", "guide", "note", "notes", "2025", "2026", "2027"}
 
 

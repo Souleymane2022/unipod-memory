@@ -5,16 +5,24 @@
   <!-- L'application gère elle-même FR/EN : on empêche la traduction automatique du navigateur -->
   <meta name="google" content="notranslate" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>UniPods Memory</title>
+  <title>100ML Memory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" />
   <link rel="stylesheet" href="/static/style.css" />
-  <link rel="icon" type="image/png" href="/static/logo-unipod.png" />
+  <link rel="icon" type="image/png" href="/static/favicon-100ml.png" />
 </head>
 <body>
   <header>
     <div class="brand">
-      <img class="logo" src="/static/logo-unipod.png" alt="UniPod — UNDP" width="178" height="80" />
+      <!-- Ordre imposé par la charte 100ML : Thunderbird/ASU, puis 100 Million Learners, à poids visuel égal -->
+      <div class="logos">
+        <img class="logo logo-tb" src="/static/logo-thunderbird-asu.png" alt="Thunderbird School of Global Management · Arizona State University" />
+        <span class="logo-sep" aria-hidden="true"></span>
+        <img class="logo logo-ml" src="/static/logo-100ml.png" alt="100 Million Learners — Francis and Dionne Najafi Global Initiative" />
+      </div>
       <div>
-        <h1>UniPods Memory</h1>
+        <h1>100ML Memory</h1>
         <p data-i18n="tagline"></p>
       </div>
     </div>
@@ -113,7 +121,6 @@
     </section>
   </main>
   <footer class="credit">
-    <img src="/static/logo-unipod.png" alt="UniPod" />
     <span data-i18n="credit"></span>
   </footer>
   <script src="/static/app.js"></script>

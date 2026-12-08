@@ -36,7 +36,8 @@ DEADLINE_RE = re.compile(
     re.IGNORECASE,
 )
 
-SUMMARY_PROMPT = """Tu analyses une conversation de groupe ou une transcription de réunion d'une communauté UniPod.
+SUMMARY_PROMPT = """Tu analyses une conversation de groupe ou une transcription de réunion d'une communauté de partenaires
+ou d'apprenants du programme 100 Million Learners.
 Rédige tout le contenu en {language}.
 Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, de la forme :
 {{"summary": "résumé en 3 à 6 phrases",

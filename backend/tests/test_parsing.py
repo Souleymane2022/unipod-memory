@@ -90,3 +90,9 @@ def test_env_quotes_are_stripped(monkeypatch):
     assert Settings().whatsapp_verify_token == "unipod-secret-2026"
     monkeypatch.setenv("WHATSAPP_VERIFY_TOKEN", "'abc'")
     assert Settings().whatsapp_verify_token == "abc"
+
+
+def test_pdf_ligatures_are_normalized(monkeypatch):
+    from backend.app import parsers
+    monkeypatch.setattr(parsers, "_extract", lambda name, data: "Un bootcamp ﬂexible de la Najaﬁ Initiative")
+    assert parsers.extract_text("x.pdf", b"") == "Un bootcamp flexible de la Najafi Initiative"

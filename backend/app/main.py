@@ -1,4 +1,4 @@
-"""API FastAPI de UniPods Memory.
+"""API FastAPI de 100ML Memory.
 
 Lancement (depuis la racine du dépôt) :  uvicorn backend.app.main:app --reload
 """
@@ -115,7 +115,7 @@ def ingest_bytes(filename: str, data: bytes, doc_type: str | None = None, author
 
 # --------------------------------------------------------------------------- API
 app = FastAPI(
-    title="UniPods Memory",
+    title="100ML Memory",
     description="Chatbot de mémoire collective : chats, transcriptions de réunions et documents (RAG + ChromaDB).",
     version="1.0.0",
 )
@@ -271,7 +271,7 @@ if FRONTEND_DIR.exists():
         """Pages exigées par Meta pour publier l'app WhatsApp (confidentialité, suppression des données)."""
         contact = get_settings().contact_email
         contact_html = (f'<a href="mailto:{html.escape(contact)}">{html.escape(contact)}</a>' if contact
-                        else "les organisateurs de la communauté UniPod / the UniPod community organisers")
+                        else "les organisateurs de la communauté 100ML Memory / the 100ML Memory community organisers")
         page = (FRONTEND_DIR / name).read_text(encoding="utf-8")
         return HTMLResponse(page.replace("{{CONTACT}}", contact_html).replace("{{UPDATED}}", LEGAL_UPDATED))
 

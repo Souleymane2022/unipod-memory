@@ -1,1 +1,1 @@
-"""UniPods Memory — chatbot de mémoire collective (RAG)."""
+"""100ML Memory — chatbot de mémoire collective (RAG)."""

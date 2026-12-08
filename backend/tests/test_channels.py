@@ -80,7 +80,7 @@ def test_whatsapp_rejects_bad_signature_and_ignores_duplicates(client, wa):
 
 def test_whatsapp_commands_and_non_text(client, wa):
     _post_wa(client, _wa_payload("aide", msg_id="m1"))
-    assert "UniPods Memory" in wa[-1]["json"]["text"]["body"]
+    assert "100ML Memory" in wa[-1]["json"]["text"]["body"]
     _post_wa(client, _wa_payload("documents", msg_id="m2"))
     assert "guide_fablab_unipod.md" in wa[-1]["json"]["text"]["body"]
     _post_wa(client, _wa_payload("résumé reunion mensuelle", msg_id="m3"))  # nom partiel
@@ -142,6 +142,7 @@ def test_telegram_setup(client, tg):
     for c in tg:
         by_method.setdefault(c["url"].rsplit("/", 1)[-1], []).append(c["json"])
     assert by_method["setWebhook"][0]["secret_token"] == "tg-secret"
+    assert by_method["setMyName"][0]["name"] == "100ML Memory"
     commands = by_method["setMyCommands"]
     assert [c["command"] for c in commands[0]["commands"]] == ["aide", "documents", "resume"]
     assert commands[1]["language_code"] == "en" and commands[1]["commands"][0]["command"] == "help"
@@ -172,7 +173,7 @@ def test_webhook_never_fails_on_network_or_engine_errors(client, wa, monkeypatch
 def test_legal_pages_for_meta(client, monkeypatch):
     for path in ("/privacy", "/confidentialite", "/data-deletion", "/suppression-donnees"):
         r = client.get(path)
-        assert r.status_code == 200 and "UniPods Memory" in r.text and "{{" not in r.text
+        assert r.status_code == 200 and "100ML Memory" in r.text and "{{" not in r.text
     assert "Privacy Policy" in client.get("/privacy").text and "Politique de confidentialité" in client.get("/privacy").text
     monkeypatch.setattr(main.services().settings, "contact_email", "contact@example.org")
     monkeypatch.setattr("backend.app.main.get_settings", lambda: main.services().settings)
@@ -261,7 +262,7 @@ def test_whatsapp_setup_profile(client, monkeypatch):
     profile = calls[2]
     assert profile["url"].endswith("/1234567890/whatsapp_business_profile")
     assert profile["json"]["profile_picture_handle"] == "2::aW1hZ2UvanBlZw"
-    assert len(profile["json"]["about"]) <= 139 and "UniPods Memory" in profile["json"]["description"]
+    assert len(profile["json"]["about"]) <= 139 and "100ML Memory" in profile["json"]["description"]
 
 
 def test_telegram_group_command_and_events(client, tg):

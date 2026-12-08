@@ -130,4 +130,4 @@ def test_summarize_meeting(client):
 
 def test_frontend_served(client):
     r = client.get("/")
-    assert r.status_code == 200 and "UniPods Memory" in r.text
+    assert r.status_code == 200 and "100ML Memory" in r.text
